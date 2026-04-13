@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Electromagnetic Spectrum & Communications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0d1117;
+      --surface2: #131923;
+      --border: rgba(255,255,255,0.07);
+      --text: #c8d4e0;
+      --text-dim: #5a6a7a;
+      --accent: #00d4ff;
+      --accent2: #ff6b35;
+      --accent3: #a8ff3e;
+
+      /* spectrum colours per band */
+      --radio-lf:    #1a0033;
+      --radio-mf:    #220044;
+      --radio-hf:    #2d0066;
+      --radio-vhf:   #380088;
+      --radio-uhf:   #4400aa;
+      --radio-shf:   #5500cc;
+      --radio-ehf:   #6600ee;
+      --ir:          #cc3300;
+      --visible:     linear-gradient(90deg,#7700ff,#0000ff,#00ccff,#00cc00,#ffff00,#ff8800,#ff0000);
+      --uv:          #cc00ff;
+      --xray:        #00ccdd;
+      --gamma:       #00ffaa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      padding: 100px 5vw 80px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,255,0.06) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.02) 40px);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      opacity: .8;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(48px, 8vw, 108px);
+      line-height: .92;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      color: #fff;
+      max-width: 1000px;
+      margin-bottom: 32px;
+    }
+    .hero h1 span {
+      -webkit-text-stroke: 1px rgba(0,212,255,0.6);
+      color: transparent;
+    }
+    .hero-sub {
+      max-width: 600px;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .hero-sub strong { color: var(--accent); font-weight: 500; }
+
+    /* ─── SPECTRUM RAINBOW BAR ─── */
+    .spectrum-bar-wrap {
+      padding: 48px 5vw 0;
+    }
+    .spectrum-bar-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+    .spectrum-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg,
+        #1a0044 0%,
+        #3300aa 10%,
+        #5500cc 18%,
+        #8800ff 25%,
+        #cc00ff 32%,
+        #0000ff 38%,
+        #00aaff 43%,
+        #00ff88 48%,
+        #aaff00 52%,
+        #ffff00 56%,
+        #ff8800 60%,
+        #ff2200 64%,
+        #660000 70%,
+        #00ccdd 82%,
+        #00ffaa 100%
+      );
+      box-shadow: 0 0 30px rgba(0,212,255,0.2);
+      margin-bottom: 8px;
+    }
+    .spectrum-bar-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--text-dim);
+    }
+
+    /* ─── LAYOUT ─── */
+    main { padding: 0 5vw 80px; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin: 64px 0 32px;
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+    }
+    .section-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 48px);
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    /* ─── BAND CARDS ─── */
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2px;
+    }
+    .band-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .band-card:hover {
+      border-color: rgba(0,212,255,0.3);
+      transform: translateY(-2px);
+      z-index: 2;
+    }
+    .band-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+    }
+    .band-card.lf::before   { background: #1a0066; }
+    .band-card.vlf::before  { background: #220088; }
+    .band-card.elf::before  { background: #150044; }
+    .band-card.slf::before  { background: #100033; }
+    .band-card.ulf::before  { background: #0d0022; }
+    .band-card.mf::before   { background: #3300aa; }
+    .band-card.hf::before   { background: #4400cc; }
+    .band-card.vhf::before  { background: #5500ee; }
+    .band-card.uhf::before  { background: #7700ff; }
+    .band-card.shf::before  { background: #9900ff; }
+    .band-card.ehf::before  { background: #bb00ff; }
+    .band-card.thz::before  { background: #dd00ff; }
+    .band-card.ir::before   { background: #cc3300; }
+    .band-card.vis::before  { background: linear-gradient(180deg,#7700ff,#ff0000); }
+    .band-card.uv::before   { background: #cc00ff; }
+    .band-card.xray::before { background: #00ccdd; }
+    .band-card.gamma::before{ background: #00ffaa; }
+
+    .band-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .band-abbr {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .band-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .spec-item {
+      background: var(--surface2);
+      padding: 8px 10px;
+      border-radius: 3px;
+    }
+    .spec-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .spec-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--accent3);
+      font-weight: 700;
+    }
+    .band-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .use-list {
+      list-style: none;
+    }
+    .use-list li {
+      font-size: 13px;
+      color: var(--text);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .use-list li:last-child { border-bottom: none; }
+    .use-list li::before {
+      content: '▸';
+      color: var(--accent);
+      font-size: 11px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ─── MOBILE SECTION ─── */
+    .mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2px;
+    }
+    .mobile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      position: relative;
+    }
+    .mobile-card:hover {
+      border-color: rgba(255,107,53,0.4);
+    }
+    .mobile-gen {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--accent2);
+      opacity: .15;
+      position: absolute;
+      top: 12px; right: 16px;
+    }
+    .mobile-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .mobile-years {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--accent2);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .mobile-spec-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .mobile-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 2px;
+      color: var(--text-dim);
+    }
+    .mobile-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* ─── BIG TABLE ─── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 32px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead tr {
+      background: var(--surface2);
+      border-bottom: 2px solid var(--accent);
+    }
+    th {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 12px 14px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+    tr:hover td { background: rgba(0,212,255,0.04); }
+    td:first-child { font-weight: 600; color: #fff; }
+    td:nth-child(2) {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent3);
+      white-space: nowrap;
+    }
+    td:nth-child(3) {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ─── CALLOUT ─── */
+    .callout {
+      background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(0,212,255,0.02));
+      border: 1px solid rgba(0,212,255,0.2);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      margin: 32px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .callout-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .callout p { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+    }
+    .footer-note {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow, .hero h1, .hero-sub {
+      animation: fadeUp .6s ease both;
+    }
+    .hero h1 { animation-delay: .1s; }
+    .hero-sub { animation-delay: .2s; }
+
+    .band-card, .mobile-card {
+      animation: fadeUp .4s ease both;
+    }
+    .band-card:nth-child(1)  { animation-delay: .05s; }
+    .band-card:nth-child(2)  { animation-delay: .10s; }
+    .band-card:nth-child(3)  { animation-delay: .15s; }
+    .band-card:nth-child(4)  { animation-delay: .20s; }
+    .band-card:nth-child(5)  { animation-delay: .25s; }
+    .band-card:nth-child(6)  { animation-delay: .30s; }
+
+    h2.sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.5);
+      margin: 40px 0 16px;
+    }
+    p.intro {
+      max-width: 760px;
+      font-size: 15px;
+      color: var(--text-dim);
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+    p.intro strong { color: var(--text); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">// Reference Document — Electromagnetic Spectrum</div>
+  <h1>The <span>Spectrum</span><br>& Communications</h1>
+  <p class="hero-sub">A complete, end-to-end technical reference covering every band of the electromagnetic spectrum — from <strong>Extremely Low Frequency</strong> submarine signals to <strong>Gamma Ray</strong> astrophysics — and every communication technology deployed within each.</p>
+</header>
+
+<!-- SPECTRUM RAINBOW BAR -->
+<div class="spectrum-bar-wrap">
+  <div class="spectrum-bar-label">// Frequency increases left → right | Wavelength decreases left → right</div>
+  <div class="spectrum-bar"></div>
+  <div class="spectrum-bar-ticks">
+    <span>3 Hz</span>
+    <span>Radio</span>
+    <span>Microwave</span>
+    <span>IR</span>
+    <span>Visible</span>
+    <span>UV</span>
+    <span>X-Ray</span>
+    <span>γ-Ray</span>
+    <span>10²⁵ Hz</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- SECTION 1: INTRO -->
+  <div class="section-header">
+    <span class="section-number">// 01</span>
+    <h2 class="section-title">Fundamentals</h2>
+  </div>
+  <p class="intro">
+    The electromagnetic (EM) spectrum is the complete range of electromagnetic radiation, ordered by <strong>frequency (Hz)</strong> or equivalently <strong>wavelength (λ)</strong>. The two are inversely related by the speed of light: <strong>c = f × λ</strong>, where c ≈ 3 × 10⁸ m/s. Higher frequency means shorter wavelength, more energy per photon, and different propagation and absorption behaviour — which dictates every communication system ever built.
+  </p>
+  <div class="callout">
+    <div class="callout-title">// Key relationships</div>
+    <p><strong>c = f × λ</strong> &nbsp;|&nbsp; Speed of light = Frequency × Wavelength<br>
+    <strong>E = h × f</strong> &nbsp;|&nbsp; Photon energy = Planck's constant × Frequency<br>
+    <strong>Bandwidth ∝ Frequency</strong> — Higher bands can carry far more data. A 1% slice of 60 GHz is 600 MHz of bandwidth; a 1% slice of 1 MHz is only 10 kHz.</p>
+  </div>
+
+  <!-- SECTION 2: RADIO BANDS -->
+  <div class="section-header">
+    <span class="section-number">// 02</span>
+    <h2 class="section-title">Radio Frequency Bands — Complete Coverage</h2>
+  </div>
+  <p class="intro">Radio waves span from 3 Hz to 300 GHz. The ITU divides this into named bands. Every wireless communication technology — from power-line signalling to satellite internet — lives here.</p>
+
+  <div class="band-grid">
+
+    <!-- ELF -->
+    <div class="band-card elf">
+      <div class="band-name">Extremely Low Frequency</div>
+      <div class="band-abbr">ELF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">3–30 Hz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">10,000–100,000 km</div></div>
+      </div>
+      <div class="band-desc">Penetrates seawater to several hundred metres. Used exclusively for one-way communication with submerged submarines. Natural sources include lightning (Schumann resonances near 7.8 Hz) and geomagnetic activity.</div>
+      <ul class="use-list">
+        <li>Submarine communication (US Navy Sanguine/ELF system, Russian ZEVS)</li>
+        <li>Natural Schumann resonances — global EM background</li>
+        <li>Geophysical research and earthquake precursor monitoring</li>
+      </ul>
+    </div>
+
+    <!-- SLF -->
+    <div class="band-card slf">
+      <div class="band-name">Super Low Frequency</div>
+      <div class="band-abbr">SLF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">30–300 Hz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">1,000–10,000 km</div></div>
+      </div>
+      <div class="band-desc">Overlaps AC power line frequencies (50/60 Hz). Penetrates sea and rock. Very low data rates — only a few characters per minute are achievable.</div>
+      <ul class="use-list">
+        <li>Military submarine communication</li>
+        <li>Mine and tunnel radio communications</li>
+        <li>AC power distribution (50/60 Hz mains signalling)</li>
+      </ul>
+    </div>
+
+    <!-- ULF -->
+    <div class="band-card ulf">
+      <div class="band-name">Ultra Low Frequency</div>
+      <div class="band-abbr">ULF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">300–3,000 Hz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">100–1,000 km</div></div>
+      </div>
+      <div class="band-desc">Penetrates earth and rock effectively. Used in mines and underground facilities. Also used by researchers studying geomagnetic pulsations.</div>
+      <ul class="use-list">
+        <li>Underground mine communication systems</li>
+        <li>Communication through Earth for geophysics</li>
+        <li>Seismic EM monitoring</li>
+      </ul>
+    </div>
+
+    <!-- VLF -->
+    <div class="band-card vlf">
+      <div class="band-name">Very Low Frequency</div>
+      <div class="band-abbr">VLF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">3–30 kHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">10–100 km</div></div>
+      </div>
+      <div class="band-desc">Propagates via Earth-ionosphere waveguide, covering global distances with very low attenuation. Signals can penetrate seawater to ~20 m depth. Timing accuracy is excellent — used as standard frequency references.</div>
+      <ul class="use-list">
+        <li>Submarine communication (NATO, Russia)</li>
+        <li>Navigation: Omega system (decommissioned 1997), Russian RSDN-20 (Alpha)</li>
+        <li>Standard time/frequency broadcasts (US Navy NAA, NWC)</li>
+        <li>Avalanche beacon transmitters (457 kHz uses this range)</li>
+        <li>Whistler and sferic geophysical research</li>
+      </ul>
+    </div>
+
+    <!-- LF -->
+    <div class="band-card lf">
+      <div class="band-name">Low Frequency</div>
+      <div class="band-abbr">LF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">30–300 kHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">1–10 km</div></div>
+      </div>
+      <div class="band-desc">Propagates globally via sky wave at night (ground wave reliable to ~2,000 km). Extremely stable. Historically the backbone of maritime navigation and long-distance radio time signals.</div>
+      <ul class="use-list">
+        <li>AM Longwave radio broadcasting (Europe, Asia: 153–279 kHz)</li>
+        <li>Navigation: LORAN-C (100 kHz), Decca Navigator</li>
+        <li>DGPS correction signals</li>
+        <li>NDB (Non-Directional Beacons) for aviation</li>
+        <li>Time signals: DCF77 (77.5 kHz, Germany), MSF (60 kHz, UK), WWVB (60 kHz, USA), JJY (Japan)</li>
+        <li>RFID: low-frequency (125–134 kHz) — animal ID tags, building access</li>
+        <li>Inductive power and data transfer (near-field)</li>
+      </ul>
+    </div>
+
+    <!-- MF -->
+    <div class="band-card mf">
+      <div class="band-name">Medium Frequency</div>
+      <div class="band-abbr">MF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">300 kHz–3 MHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">100–1,000 m</div></div>
+      </div>
+      <div class="band-desc">AM broadcast band sits here (535–1,705 kHz). Ground wave reliable up to ~500 km; sky wave enables transoceanic propagation at night via ionospheric reflection off the D and E layers.</div>
+      <ul class="use-list">
+        <li>AM Mediumwave broadcast radio (535–1,705 kHz internationally)</li>
+        <li>Maritime distress: 500 kHz (Morse, now replaced by DSC)</li>
+        <li>Maritime Digital Selective Calling (DSC) on 2,187.5 kHz</li>
+        <li>Direction-finding for ships and aircraft</li>
+        <li>Emergency position-indicating radio beacons (EPIRBs, some bands)</li>
+        <li>Coast Guard and maritime communication</li>
+      </ul>
+    </div>
+
+    <!-- HF -->
+    <div class="band-card hf">
+      <div class="band-name">High Frequency</div>
+      <div class="band-abbr">HF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">3–30 MHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">10–100 m</div></div>
+      </div>
+      <div class="band-desc">The "shortwave" band. Propagates globally via multiple ionospheric hops off the F layer — a single station can be heard worldwide. Propagation is highly variable with solar conditions and time of day. Still the backbone of long-range military and emergency communication.</div>
+      <ul class="use-list">
+        <li>International shortwave AM broadcast (BBC, VOA, RFI, etc.)</li>
+        <li>Amateur (Ham) radio — SSB, CW, digital modes</li>
+        <li>Aviation HF (oceanic routes: SELCAL, ACARS over HF)</li>
+        <li>Military NVIS and long-haul HF radio nets</li>
+        <li>Over-the-horizon radar (OTH-B, Jindalee OTHR)</li>
+        <li>Maritime HF SSB voice and data</li>
+        <li>STANAG 4285, ALE (Automatic Link Establishment) for military</li>
+        <li>WEFAX weather fax broadcasts (4–22 MHz)</li>
+        <li>NPOESS/GOES radio fax</li>
+        <li>High-frequency trading (HFT) microwave + HF hybrid circuits</li>
+      </ul>
+    </div>
+
+    <!-- VHF -->
+    <div class="band-card vhf">
+      <div class="band-name">Very High Frequency</div>
+      <div class="band-abbr">VHF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">30–300 MHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">1–10 m</div></div>
+      </div>
+      <div class="band-desc">Primarily line-of-sight propagation. Compact antennas. FM radio, TV broadcasting, aviation voice, marine VHF, and early land mobile radio all live here. Troposcatter and sporadic-E ionospheric effects extend range occasionally.</div>
+      <ul class="use-list">
+        <li>FM broadcast radio (87.5–108 MHz)</li>
+        <li>VHF TV broadcast (Bands I, III — 47–230 MHz in various regions)</li>
+        <li>Aviation communications (118–137 MHz — VHF AM voice)</li>
+        <li>Marine VHF radio (156–174 MHz — channel 16 distress)</li>
+        <li>Land mobile radio / PMR (police, fire, EMS)</li>
+        <li>NOAA Weather Radio (162.4–162.55 MHz)</li>
+        <li>Amateur radio (6m, 2m, 1.25m bands)</li>
+        <li>DAB/DAB+ digital audio broadcast (Band III: 174–240 MHz)</li>
+        <li>AIS (Automatic Identification System) for ships (161.975, 162.025 MHz)</li>
+        <li>Air traffic control radar beacons (ATCRBS)</li>
+        <li>Meteor scatter communication</li>
+      </ul>
+    </div>
+
+    <!-- UHF -->
+    <div class="band-card uhf">
+      <div class="band-name">Ultra High Frequency</div>
+      <div class="band-abbr">UHF</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">300 MHz–3 GHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">10 cm–1 m</div></div>
+      </div>
+      <div class="band-desc">The most congested and commercially valuable spectrum. Mobile cellular (1G–4G LTE core bands), Wi-Fi 2.4 GHz, GPS, Bluetooth, DVB-T television, and hundreds of other systems share this space. Compact antennas, good building penetration, limited to line-of-sight.</div>
+      <ul class="use-list">
+        <li>Mobile cellular: 1G (450/850 MHz AMPS), 2G GSM (850/900/1800/1900 MHz), 3G UMTS (850/1900/2100 MHz), 4G LTE (700/850/1700/1900/2100 MHz)</li>
+        <li>Wi-Fi 2.4 GHz (IEEE 802.11b/g/n/ax — ISM band)</li>
+        <li>Bluetooth (2.4–2.485 GHz)</li>
+        <li>Zigbee / Thread / Matter (2.4 GHz)</li>
+        <li>GPS/GNSS: L1 1575.42 MHz, L2 1227.60 MHz, L5 1176.45 MHz</li>
+        <li>GLONASS (1602 / 1246 MHz), Galileo (1575 / 1207 / 1191 MHz), BeiDou</li>
+        <li>UHF TV broadcast (DVB-T/T2, ATSC) — 470–790 MHz</li>
+        <li>Land mobile radio: TETRA, P25 (380–900 MHz)</li>
+        <li>Cellular IoT: NB-IoT, LTE-M (sub-1 GHz and 1.8 GHz bands)</li>
+        <li>DECT cordless phones (1.88–1.90 GHz Europe)</li>
+        <li>FRS/GMRS/PMR446 walkie-talkies (462–467 MHz, 446 MHz)</li>
+        <li>Military tactical radio (SINCGARS, JTIDS/Link-16)</li>
+        <li>L-band satellite services (Iridium, Inmarsat voice)</li>
+        <li>Remote keyless entry / garage openers (315/433/868/915 MHz)</li>
+        <li>Z-Wave home automation (868/908/916 MHz)</li>
+        <li>LoRaWAN LPWAN IoT (433/868/915 MHz)</li>
+        <li>Sigfox / LoRa (868 MHz EU, 915 MHz US)</li>
+      </ul>
+    </div>
+
+    <!-- SHF -->
+    <div class="band-card shf">
+      <div class="band-name">Super High Frequency</div>
+      <div class="band-abbr">SHF — Microwave</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">3–30 GHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">1–10 cm</div></div>
+      </div>
+      <div class="band-desc">Microwave communications. Point-to-point backhaul, satellite communication, Wi-Fi 5 GHz, 5G NR sub-6 GHz, and radar systems. Rain fade becomes significant above ~10 GHz. Requires dish or patch antennas for long-distance links.</div>
+      <ul class="use-list">
+        <li>5G NR sub-6 GHz (n77/n78: 3.3–3.8 GHz; n79: 4.4–5.0 GHz; n48 CBRS: 3.55–3.7 GHz)</li>
+        <li>Wi-Fi 5 GHz (IEEE 802.11a/n/ac/ax — 5.15–5.85 GHz)</li>
+        <li>Wi-Fi 6 GHz (IEEE 802.11ax — 5.925–7.125 GHz)</li>
+        <li>Fixed microwave backhaul links (6/7/8/11/13/15/18/23 GHz)</li>
+        <li>Satellite broadband: Ku-band (11.7–12.7 / 14.0–14.5 GHz — Starlink Gen1 Ku, HughesNet)</li>
+        <li>Satellite broadband: Ka-band (17.7–20.2 / 27.5–30 GHz — Starlink Ka, Viasat)</li>
+        <li>Weather radar (C-band: 5.6 GHz; S-band: 2.7–2.9 GHz)</li>
+        <li>Air traffic control radar (S-band, L-band)</li>
+        <li>Automotive radar: 24 GHz (legacy), 77–79 GHz (FMCW)</li>
+        <li>Ku/Ka-band maritime and aviation satellite (Iridium Certus, Inmarsat GX)</li>
+        <li>IEEE 802.11ad WiGig (60 GHz, transitional to EHF)</li>
+        <li>Direct-to-Home satellite TV (Ku-band — Sky, Astra, DISH)</li>
+        <li>VSAT enterprise networks (C/Ku/Ka)</li>
+        <li>Terrestrial microwave relay towers (telecom backhaul)</li>
+        <li>X-band radar (8–12 GHz) — military, ship, weather</li>
+        <li>WiMAX (2.3–3.5 GHz)</li>
+      </ul>
+    </div>
+
+    <!-- EHF -->
+    <div class="band-card ehf">
+      <div class="band-name">Extremely High Frequency</div>
+      <div class="band-abbr">EHF — mmWave</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">30–300 GHz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">1 mm–1 cm</div></div>
+      </div>
+      <div class="band-desc">Millimetre wave. Massive bandwidth available but high path loss and severe rain/atmospheric absorption (60 GHz O₂ absorption peak). Key for 5G mmWave, high-capacity backhaul, and future 6G. Requires phased-array antennas and beam steering.</div>
+      <ul class="use-list">
+        <li>5G mmWave NR: n257 (26.5–29.5 GHz), n258 (24.25–27.5 GHz), n260 (37–40 GHz), n261 (27.5–28.35 GHz)</li>
+        <li>IEEE 802.11ad / 802.11ay (60 GHz — WiGig, indoor multi-Gbps)</li>
+        <li>High-capacity backhaul (E-band: 71–76 / 81–86 GHz)</li>
+        <li>Military SATCOM: EHF MILSTAR, Advanced EHF (44 / 20 GHz)</li>
+        <li>Airport security body scanners (passive/active mmWave imaging)</li>
+        <li>Automotive FMCW radar: 77–79 GHz (adaptive cruise, collision avoidance)</li>
+        <li>Active Denial System (non-lethal crowd control, 95 GHz)</li>
+        <li>Radio astronomy (CMB observations, molecular spectroscopy)</li>
+        <li>Future 6G (THz boundary, 100–300 GHz)</li>
+        <li>Inter-satellite optical/RF links (LEO constellations)</li>
+      </ul>
+    </div>
+
+    <!-- THZ -->
+    <div class="band-card thz">
+      <div class="band-name">Terahertz / Sub-mm Wave</div>
+      <div class="band-abbr">THz</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">0.3–10 THz</div></div>
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">0.03–1 mm</div></div>
+      </div>
+      <div class="band-desc">The "THz gap" — long unattainable, now emerging. Atmospheric water vapour heavily absorbs THz, limiting range to tens of metres. Bridges microwave and infrared. Research-stage for ultra-high-speed short-range links and spectroscopy.</div>
+      <ul class="use-list">
+        <li>6G research links (100 Gbps+ at sub-metre to 1 m range)</li>
+        <li>THz imaging for security scanning (non-ionising — safe)</li>
+        <li>Industrial non-destructive testing (package inspection, material analysis)</li>
+        <li>Medical imaging (skin cancer detection, dental — no ionising radiation)</li>
+        <li>Spectroscopy (chemical fingerprinting — explosives, drugs detection)</li>
+        <li>Astronomy: submillimetre observatories (ALMA, Herschel Space Observatory)</li>
+        <li>Chip-to-chip interconnect research (data centres)</li>
+      </ul>
+    </div>
+
+  </div><!-- /band-grid -->
+
+  <!-- SECTION 3: INFRARED -->
+  <div class="section-header">
+    <span class="section-number">// 03</span>
+    <h2 class="section-title">Infrared Radiation</h2>
+  </div>
+  <p class="intro">Infrared spans from the THz boundary (~300 GHz) to the edge of visible red light at ~400 THz (750 nm). Divided into Near-IR (NIR), Mid-IR (MIR), and Far-IR (FIR). Absorbed by most materials; used extensively in fibre-optic communication, remote control, thermal imaging, and short-range wireless.</p>
+
+  <div class="band-grid">
+    <div class="band-card ir">
+      <div class="band-name">Near Infrared (NIR)</div>
+      <div class="band-abbr">NIR</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">750 nm – 2.5 µm</div></div>
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">120–400 THz</div></div>
+      </div>
+      <div class="band-desc">The telecom windows (O/E/S/C/L/U bands) fall here — 850 nm, 1,310 nm, and 1,550 nm are the three most critical wavelengths in global fibre-optic networks. Also used in remote controls and short-range IR links.</div>
+      <ul class="use-list">
+        <li>Single-mode fibre optic communication: 1,310 nm (O-band), 1,550 nm (C-band — lowest loss, DWDM)</li>
+        <li>Multimode fibre: 850 nm (SFP+ transceiver data centre links)</li>
+        <li>DWDM (Dense Wavelength Division Multiplexing) — 80+ channels on single fibre</li>
+        <li>IrDA (Infrared Data Association) consumer device links — 115 kbps–16 Mbps</li>
+        <li>TV/AV remote controls (940 nm LED)</li>
+        <li>Free-space optical (FSO) communication links (building-to-building)</li>
+        <li>LiDAR (autonomous vehicles, mapping) — 905/1,550 nm</li>
+        <li>Optical coherence tomography (OCT) — medical retinal imaging</li>
+      </ul>
+    </div>
+
+    <div class="band-card ir">
+      <div class="band-name">Mid & Far Infrared</div>
+      <div class="band-abbr">MIR / FIR</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">2.5 µm – 1 mm</div></div>
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">0.3–120 THz</div></div>
+      </div>
+      <div class="band-desc">Thermal emission from bodies at room temperature peaks in MIR (~10 µm). Heavily absorbed by atmosphere — limits outdoor transmission. FIR bridges into the THz regime.</div>
+      <ul class="use-list">
+        <li>Thermal imaging / FLIR cameras (surveillance, military, fire detection)</li>
+        <li>Heat-seeking missile guidance (3–5 µm, 8–14 µm atmospheric windows)</li>
+        <li>IR spectroscopy — chemical analysis, gas sensing</li>
+        <li>Passive infrared (PIR) motion detectors — 8–14 µm</li>
+        <li>Astronomical observation (Spitzer, JWST Mid-IR instrument)</li>
+        <li>Countermeasure jamming (DIRCM — Directed Infrared Countermeasures)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 4: VISIBLE LIGHT -->
+  <div class="section-header">
+    <span class="section-number">// 04</span>
+    <h2 class="section-title">Visible Light</h2>
+  </div>
+  <p class="intro">380–750 nm (400–790 THz). The only portion of the EM spectrum detected by the human eye. Communication applications leverage its enormous bandwidth — roughly 400 THz of usable spectrum — compared to just ~6 GHz of usable radio.</p>
+
+  <div class="band-grid">
+    <div class="band-card vis">
+      <div class="band-name">Visible Light Communication</div>
+      <div class="band-abbr">VLC / LiFi / FSO</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">380–750 nm</div></div>
+        <div class="spec-item"><div class="spec-label">Bandwidth</div><div class="spec-value">~400 THz</div></div>
+      </div>
+      <div class="band-desc">LiFi (IEEE 802.11bb) modulates LED lighting to carry data — up to 224 Gbps demonstrated in lab. Free-Space Optical (FSO) links provide fibre-equivalent capacity between buildings. Optical fibre dominates wired communication. Laser comm is used for deep space.</div>
+      <ul class="use-list">
+        <li>LiFi (IEEE 802.11bb) — LED-modulated indoor wireless broadband</li>
+        <li>Free-Space Optical (FSO) — last-mile high-bandwidth point-to-point links</li>
+        <li>Optical fibre transmission (light carriers in NIR/visible)</li>
+        <li>Visible light positioning (indoor localisation using LED fixtures)</li>
+        <li>NASA/ESA laser communication relay (LCRD — 1.2 Gbps)</li>
+        <li>Deep-space optical comm: Psyche LLCD/LCOT demonstrators</li>
+        <li>Underwater blue-green laser communication (400–500 nm penetrates water)</li>
+        <li>Optical wireless: Li-Fi for hospitals, aircraft (no RF interference)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 5: UV, X-RAY, GAMMA -->
+  <div class="section-header">
+    <span class="section-number">// 05</span>
+    <h2 class="section-title">Ultraviolet, X-Ray & Gamma Ray</h2>
+  </div>
+  <p class="intro">Beyond visible light, EM radiation becomes ionising — capable of stripping electrons from atoms. Communication applications are specialised, mostly confined to research, sensing, and military/scientific domains.</p>
+
+  <div class="band-grid">
+    <div class="band-card uv">
+      <div class="band-name">Ultraviolet</div>
+      <div class="band-abbr">UV — UVA/B/C</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">10–380 nm</div></div>
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">0.79–30 PHz</div></div>
+      </div>
+      <div class="band-desc">Strongly absorbed by the atmosphere (ozone absorbs UVC). UV-C (200–280 nm) is "solar-blind" — the sun's UVC never reaches Earth's surface, so UV-C detectors have near-zero solar background noise. Enables non-line-of-sight (NLOS) scatter links.</div>
+      <ul class="use-list">
+        <li>UV-C non-line-of-sight (NLOS) scatter communication — covert military links</li>
+        <li>Short-range UV-C scintillation communication (100 m–1 km)</li>
+        <li>Fluorescence-based fibre sensing (structural health monitoring)</li>
+        <li>Astronomical UV observation (Hubble UV channel, GALEX)</li>
+        <li>Sterilisation and disinfection (254 nm UVC LEDs)</li>
+        <li>UV LEDs for optical wireless research</li>
+      </ul>
+    </div>
+
+    <div class="band-card xray">
+      <div class="band-name">X-Ray</div>
+      <div class="band-abbr">X-Ray</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">0.01–10 nm</div></div>
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">30 PHz–30 EHz</div></div>
+      </div>
+      <div class="band-desc">Penetrates soft tissue but is absorbed by bone and dense matter. Generating and modulating X-rays for communication is technically extremely challenging. NASA's NICER mission demonstrated X-ray pulsar navigation.</div>
+      <ul class="use-list">
+        <li>XNAV — X-ray pulsar navigation for deep-space spacecraft (NASA SEXTANT experiment)</li>
+        <li>X-ray communication (XCOM) — NASA theoretical Gbps deep-space links</li>
+        <li>Medical imaging (radiography, CT, fluoroscopy, mammography)</li>
+        <li>Industrial NDT — pipeline, weld, and composite inspection</li>
+        <li>Airport / cargo security scanning</li>
+        <li>X-ray astronomy (Chandra, XMM-Newton)</li>
+        <li>Crystallography (X-ray diffraction — drug and material research)</li>
+      </ul>
+    </div>
+
+    <div class="band-card gamma">
+      <div class="band-name">Gamma Ray</div>
+      <div class="band-abbr">γ-Ray</div>
+      <div class="band-specs">
+        <div class="spec-item"><div class="spec-label">Wavelength</div><div class="spec-value">&lt; 0.01 nm (&lt; 10 pm)</div></div>
+        <div class="spec-item"><div class="spec-label">Frequency</div><div class="spec-value">&gt; 30 EHz</div></div>
+      </div>
+      <div class="band-desc">Highest energy photons. Emitted by nuclear reactions, radioactive decay, and astrophysical processes. Generating modulated gamma rays for practical communication is not currently feasible — no true gamma-ray communication system exists. Applications are purely sensing and science.</div>
+      <ul class="use-list">
+        <li>Nuclear medicine (PET scans, SPECT imaging — 511 keV annihilation photons)</li>
+        <li>Industrial radiography — cargo, pipeline gamma scanning</li>
+        <li>Gamma-ray astronomy: Fermi LAT, INTEGRAL, Compton GRO</li>
+        <li>Gamma-ray burst (GRB) timing — used as cosmic synchronisation signals</li>
+        <li>Mössbauer spectroscopy (material science)</li>
+        <li>Nuclear power plant monitoring (criticality safety)</li>
+        <li>Research: nuclear Maser / graser concepts (theoretical gamma-ray lasers)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 6: REFERENCE TABLE -->
+  <div class="section-header">
+    <span class="section-number">// 06</span>
+    <h2 class="section-title">Complete Reference Table</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Band</th>
+          <th>Frequency Range</th>
+          <th>Wavelength Range</th>
+          <th>Key Communication Uses</th>
+          <th>Propagation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ELF</td><td>3–30 Hz</td><td>10,000–100,000 km</td><td>Submarine comms, seismic research</td><td>Earth-ionosphere waveguide, seawater penetration</td></tr>
+        <tr><td>SLF</td><td>30–300 Hz</td><td>1,000–10,000 km</td><td>Submarine comms, mine radio, AC power signalling</td><td>Waveguide, ground/rock penetration</td></tr>
+        <tr><td>ULF</td><td>300–3,000 Hz</td><td>100–1,000 km</td><td>Mine communication, geophysics</td><td>Earth/rock penetration</td></tr>
+        <tr><td>VLF</td><td>3–30 kHz</td><td>10–100 km</td><td>Submarine comms, navigation, time signals</td><td>Earth-ionosphere waveguide, global</td></tr>
+        <tr><td>LF</td><td>30–300 kHz</td><td>1–10 km</td><td>AM Longwave, LORAN-C, RFID, time signals</td><td>Ground wave (2,000 km), night sky wave global</td></tr>
+        <tr><td>MF</td><td>300 kHz–3 MHz</td><td>100–1,000 m</td><td>AM Mediumwave broadcast, maritime distress</td><td>Ground wave (500 km), night sky wave</td></tr>
+        <tr><td>HF</td><td>3–30 MHz</td><td>10–100 m</td><td>Shortwave radio, military, aviation oceanic, OTH radar</td><td>Ionospheric F-layer sky wave, global</td></tr>
+        <tr><td>VHF</td><td>30–300 MHz</td><td>1–10 m</td><td>FM radio, aviation voice, marine VHF, DAB, TV</td><td>Line-of-sight, some troposcatter, E-skip</td></tr>
+        <tr><td>UHF</td><td>300 MHz–3 GHz</td><td>10 cm–1 m</td><td>Cellular 1G–4G, Wi-Fi 2.4 GHz, GPS, Bluetooth, DVB-T</td><td>Line-of-sight, building penetration (lower freq)</td></tr>
+        <tr><td>SHF</td><td>3–30 GHz</td><td>1–10 cm</td><td>5G sub-6 GHz, Wi-Fi 5/6 GHz, satellite, backhaul, radar</td><td>Line-of-sight, rain fade above 10 GHz</td></tr>
+        <tr><td>EHF</td><td>30–300 GHz</td><td>1 mm–1 cm</td><td>5G mmWave, WiGig, E-band backhaul, military SATCOM</td><td>Short line-of-sight, O₂ absorption 60 GHz</td></tr>
+        <tr><td>THz</td><td>0.3–10 THz</td><td>30 µm–1 mm</td><td>6G research, security imaging, spectroscopy</td><td>Very short range, atmospheric absorption</td></tr>
+        <tr><td>Far-IR</td><td>0.3–30 THz</td><td>10 µm–1 mm</td><td>Thermal imaging, PIR sensors, astronomy</td><td>Highly absorbed by atmosphere</td></tr>
+        <tr><td>Mid-IR</td><td>30–120 THz</td><td>2.5–10 µm</td><td>FLIR, heat-seeking, spectroscopy, gas sensing</td><td>Atmospheric windows: 3–5 µm, 8–14 µm</td></tr>
+        <tr><td>Near-IR</td><td>120–400 THz</td><td>750 nm–2.5 µm</td><td>Fibre optic (850/1310/1550 nm), DWDM, IrDA, LiDAR</td><td>Fibre glass; FSO limited by fog/rain</td></tr>
+        <tr><td>Visible</td><td>400–790 THz</td><td>380–750 nm</td><td>LiFi, FSO, optical fibre carriers, deep-space laser</td><td>Straight line; absorbed by opaque materials</td></tr>
+        <tr><td>UV</td><td>0.79–30 PHz</td><td>10–380 nm</td><td>UV-C NLOS scatter links, fluorescence, astronomy</td><td>UVC solar-blind; absorbed by ozone above 280 nm</td></tr>
+        <tr><td>X-Ray</td><td>30 PHz–30 EHz</td><td>0.01–10 nm</td><td>XNAV navigation, medical imaging, NDT, security</td><td>Penetrates soft tissue; absorbed by dense matter</td></tr>
+        <tr><td>Gamma Ray</td><td>&gt; 30 EHz</td><td>&lt; 0.01 nm</td><td>PET, cancer therapy, gamma astronomy, NDT</td><td>Highly penetrating; shielded by dense matter</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 7: MOBILE COMMUNICATIONS -->
+  <div class="section-header">
+    <span class="section-number">// 07</span>
+    <h2 class="section-title">Mobile Cellular Generations — Complete History</h2>
+  </div>
+  <p class="intro">Mobile communications have gone through six defined generations (0G → 5G, with 6G emerging), each expanding spectrum use, multiplexing efficiency, and data throughput by orders of magnitude.</p>
+
+  <div class="mobile-grid">
+
+    <div class="mobile-card">
+      <div class="mobile-gen">0G</div>
+      <div class="mobile-title">Pre-Cellular Mobile Radio</div>
+      <div class="mobile-years">// 1940s–1970s</div>
+      <div class="mobile-spec-row">
+        <span class="mobile-tag">150–450 MHz</span>
+        <span class="mobile-tag">Analog FM</span>
+        <span class="mobile-tag">No handoff</span>
+      </div>
+      <div class="mobile-desc">Push-to-talk mobile telephone systems. A single powerful base station covered a city. No handoff between cells. Manual operator-connected calls. Systems: MTS (Mobile Telephone System, 1946), IMTS (1964), Autotel (Canada), ARP (Finland, 1971 — world's first public mobile network).</div>
+    </div>
+
+    <div class="mobile-card">
+      <div class="mobile-gen">1G</div>
+      <div class="mobile-title">First Generation Analog Cellular</div>
+      <div class="mobile-years">// 1979–1992</div>
+      <div class="mobile-spec-row">
+        <span class="mobile-tag">450–850 MHz</span>
+        <span class="mobile-tag">FDMA</span>
+        <span class="mobile-tag">Analog FM voice</span>
+      </div>
+      <div class="mobile-desc">First true cellular architecture: frequency reuse across hexagonal cells with automatic handoff. Voice only, no encryption, easily intercepted with a scanner. Parallel standards existed globally. Systems: AMPS (US, 800 MHz), NMT (Nordic, 450/900 MHz), TACS (UK, 900 MHz), C-Netz (Germany), JTACS (Japan). Max speed: 2.4 kbps data (modem over voice).</div>
+    </div>
+
+    <div class="mobile-card">
+      <div class="mobile-gen">2G</div>
+      <div class="mobile-title">Second Generation — Digital Cellular</div>
+      <div class="mobile-years">// 1991–present (legacy)</div>
+      <div class="mobile-spec-row">
+        <span class="mobile-tag">850/900/1800/1900 MHz</span>
+        <span class="mobile-tag">TDMA / CDMA</span>
+        <span class="mobile-tag">GSM / CDMA2000</span>
+      </div>
+      <div class="mobile-desc">First digital cellular. Voice encoded digitally — much more spectrum efficient. SMS text messaging born here. SIM cards introduced (GSM). Encryption of air interface. Two major families: GSM (TDMA, dominant globally, 3GPP standard) and cdmaOne/IS-95 (CDMA, US/South Korea). Data evolved through GPRS (2.5G, 56–115 kbps) and EDGE (2.75G, up to 384 kbps).</div>
+    </div>
+
+    <div class="mobile-card">
+      <div class="mobile-gen">3G</div>
+      <div class="mobile-title">Third Generation — Mobile Broadband</div>
+      <div class="mobile-years">// 2001–present (legacy)</div>
+      <div class="mobile-spec-row">
+        <span class="mobile-tag">850/1700/1900/2100 MHz</span>
+        <span class="mobile-tag">W-CDMA / CDMA2000</span>
+        <span class="mobile-tag">Up to 42 Mbps (HSPA+)</span>
+      </div>
+      <div class="mobile-desc">IMT-2000 standard. True mobile internet. Standards: UMTS/WCDMA (GSM evolution, most common), CDMA2000 (US/Korea), TD-SCDMA (China). Evolved to HSPA (14.4 Mbps DL), HSPA+ (42 Mbps DL, 22 Mbps UL) — marketed as "3.5G" and "3.75G". Spectrum: 5 MHz channels. Enabled smartphones, mobile video calls, mobile email.</div>
+    </div>
+
+    <div class="mobile-card">
+      <div class="mobile-gen">4G</div>
+      <div class="mobile-title">Fourth Generation — LTE / LTE-Advanced</div>
+      <div class="mobile-years">// 2009–present</div>
+      <div class="mobile-spec-row">
+        <span class="mobile-tag">700/800/850/1700/1800/1900/2100/2300/2600 MHz</span>
+        <span class="mobile-tag">OFDMA / SC-FDMA</span>
+        <span class="mobile-tag">Up to 1 Gbps (LTE-A)</span>
+      </div>
+      <div class="mobile-desc">IMT-Advanced. All-IP architecture — voice over LTE (VoLTE). OFDM (Orthogonal Frequency Division Multiplexing) replaces CDMA for massive spectral efficiency gains. MIMO antennas (2×2, 4×4, 8×8). Carrier aggregation combines up to 5 carriers. LTE-Advanced Pro (4.5G) adds LAA (License Assisted Access using Wi-Fi spectrum), eMBMS (broadcast). Peak: 1 Gbps DL theoretical; 100–150 Mbps typical. Bands: over 70 LTE band numbers defined. Enabled HD video streaming, cloud apps, mobile payments.</div>
+    </div>
+
+    <div class="mobile-card">
+      <div class="mobile-gen">5G</div>
+      <div class="mobile-title">Fifth Generation — NR (New Radio)</div>
+      <div class="mobile-years">// 2019–present</div>
+      <div class="mobile-spec-row">
+        <span class="mobile-tag">Sub-1 GHz / Sub-6 GHz / mmWave</span>
+        <span class="mobile-tag">OFDM + Massive MIMO</span>
+        <span class="mobile-tag">Up to 20 Gbps peak</span>
+      </div>
+      <div class="mobile-desc">IMT-2020. Three deployment scenarios: eMBB (enhanced Mobile Broadband — speed), URLLC (Ultra-Reliable Low Latency — 1 ms, critical IoT), mMTC (massive Machine-Type Communications — 1 million devices/km²). Three spectrum tiers: FR1 sub-1 GHz (coverage — n28, n71), FR1 sub-6 GHz (capacity — n77/n78/n79, 3.3–5 GHz), FR2 mmWave (extreme speed — n257/n258/n260, 24–40 GHz). Massive MIMO: 64T64R or 256T256R antenna arrays. Beamforming: dynamic spatial multiplexing. Network slicing (virtual private networks on shared infrastructure). Standalone (SA) vs Non-standalone (NSA) core. Enables: autonomous vehicles, Industry 4.0, AR/VR, private networks.</div>
+    </div>
+
+    <div class="mobile-card">
+      <div class="mobile-gen">6G</div>
+      <div class="mobile-title">Sixth Generation — THz & AI-Native</div>
+      <div class="mobile-years">// ~2030 target</div>
+      <div class="mobile-spec-row">
+        <span class="mobile-tag">THz (0.1–10 THz)</span>
+        <span class="mobile-tag">AI-native air interface</span>
+        <span class="mobile-tag">1 Tbps peak (target)</span>
+      </div>
+      <div class="mobile-desc">IMT-2030. Research phase. Targets: 1 Tbps peak throughput, sub-0.1 ms latency, 10⁷ connections/km², integrated terrestrial-satellite-aerial networks, native AI/ML in air interface, joint sensing and communication (ISAC), energy efficiency 100× 5G. THz spectrum exploitation (100–300 GHz and beyond). Reconfigurable Intelligent Surfaces (RIS). Holographic communication, extended reality (XR). Key research: 3GPP Rel-20+, EU Hexa-X, Samsung 6G, Nokia Bell Labs, NTT Docomo.</div>
+    </div>
+
+  </div><!-- /mobile-grid -->
+
+  <!-- SECTION 8: SATELLITE BANDS -->
+  <div class="section-header">
+    <span class="section-number">// 08</span>
+    <h2 class="section-title">Satellite Communication Frequency Bands</h2>
+  </div>
+  <p class="intro">Satellite communication uses internationally allocated frequency bands. Each band has different trade-offs between rain fade, antenna size, bandwidth, and orbital slot capacity.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Band</th>
+          <th>Downlink (Space→Earth)</th>
+          <th>Uplink (Earth→Space)</th>
+          <th>Users</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>L-band</td><td>1.525–1.559 GHz</td><td>1.626–1.660 GHz</td><td>Inmarsat, Iridium, Globalstar voice/IoT</td><td>Small antenna, high rain robustness</td></tr>
+        <tr><td>S-band</td><td>2.5–2.535 GHz</td><td>2.655–2.690 GHz</td><td>Mobile SATCOM, weather sats (METOP), deep-space TT&C</td><td>Moderate bandwidth</td></tr>
+        <tr><td>C-band</td><td>3.7–4.2 GHz</td><td>5.925–6.425 GHz</td><td>TV distribution, VSAT enterprise, FSS backbone</td><td>Low rain fade, large dish needed, 5G interference risk</td></tr>
+        <tr><td>X-band</td><td>7.25–7.745 GHz</td><td>7.9–8.395 GHz</td><td>Military SATCOM (WGS, XTAR), Earth observation TT&C</td><td>Military-exclusive allocations</td></tr>
+        <tr><td>Ku-band</td><td>10.7–12.75 GHz</td><td>13.75–14.5 GHz</td><td>DTH TV (Sky, Astra, DISH), VSAT, Starlink (early)</td><td>Medium rain fade, compact dish (60–90 cm)</td></tr>
+        <tr><td>Ka-band</td><td>17.7–21.2 GHz</td><td>27.5–31.0 GHz</td><td>Starlink, Viasat, HughesNet, Inmarsat GX, O3b mPOWER</td><td>High rain fade, wide bandwidth, small dish</td></tr>
+        <tr><td>Q/V-band</td><td>37.5–42.5 GHz</td><td>47.2–51.4 GHz</td><td>Future HTS, Telesat Lightspeed, feeder links</td><td>Very high rain fade, used for gateway feeders</td></tr>
+        <tr><td>EHF (mil)</td><td>20.2–21.2 GHz</td><td>43.5–45.5 GHz</td><td>MILSTAR, AEHF — nuclear survivable comms</td><td>LPI/LPD, jam-resistant</td></tr>
+        <tr><td>Optical</td><td>~1550 nm laser</td><td>~1550 nm laser</td><td>Starlink ISLs, LCRD, SDA Transport Layer</td><td>100 Gbps+, no spectrum licence needed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 9: Wi-Fi CHANNELS -->
+  <div class="section-header">
+    <span class="section-number">// 09</span>
+    <h2 class="section-title">Wi-Fi Standards & Spectrum</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Standard</th>
+          <th>Generation Name</th>
+          <th>Frequency</th>
+          <th>Max Throughput</th>
+          <th>Year</th>
+          <th>Key Technologies</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>802.11</td><td>—</td><td>2.4 GHz</td><td>2 Mbps</td><td>1997</td><td>DSSS/FHSS</td></tr>
+        <tr><td>802.11b</td><td>Wi-Fi 1</td><td>2.4 GHz</td><td>11 Mbps</td><td>1999</td><td>DSSS, CCK</td></tr>
+        <tr><td>802.11a</td><td>Wi-Fi 2</td><td>5 GHz</td><td>54 Mbps</td><td>1999</td><td>OFDM, 52 subcarriers</td></tr>
+        <tr><td>802.11g</td><td>Wi-Fi 3</td><td>2.4 GHz</td><td>54 Mbps</td><td>2003</td><td>OFDM on 2.4 GHz</td></tr>
+        <tr><td>802.11n</td><td>Wi-Fi 4</td><td>2.4 / 5 GHz</td><td>600 Mbps</td><td>2009</td><td>MIMO (4×4), channel bonding (40 MHz)</td></tr>
+        <tr><td>802.11ac</td><td>Wi-Fi 5</td><td>5 GHz</td><td>3.5 Gbps</td><td>2013</td><td>MU-MIMO, 80/160 MHz, 256-QAM</td></tr>
+        <tr><td>802.11ax</td><td>Wi-Fi 6/6E</td><td>2.4/5/6 GHz</td><td>9.6 Gbps</td><td>2019/2021</td><td>OFDMA, BSS colouring, 1024-QAM, TWT</td></tr>
+        <tr><td>802.11be</td><td>Wi-Fi 7</td><td>2.4/5/6 GHz</td><td>46 Gbps</td><td>2024</td><td>320 MHz channels, 4096-QAM, MLO, 16×16 MIMO</td></tr>
+        <tr><td>802.11ad</td><td>WiGig</td><td>60 GHz</td><td>7 Gbps</td><td>2012</td><td>mmWave, 2.16 GHz channel, short range</td></tr>
+        <tr><td>802.11ay</td><td>WiGig 2</td><td>60 GHz</td><td>100 Gbps</td><td>2021</td><td>Channel bonding (4×2.16 GHz), MU-MIMO</td></tr>
+        <tr><td>802.11bb</td><td>LiFi</td><td>Visible/IR light</td><td>224 Gbps (lab)</td><td>2023</td><td>LED modulation, downlink ~9.6 Gbps standard</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CALLOUT: KEY INSIGHT -->
+  <div class="callout">
+    <div class="callout-title">// The spectrum scarcity principle</div>
+    <p>Every communication technology is fundamentally constrained by <strong>Shannon's channel capacity theorem</strong>: C = B × log₂(1 + S/N). To increase data rate, you must either increase bandwidth (B) or signal-to-noise ratio (S/N). Radio spectrum below 6 GHz is nearly fully allocated — spectrum is the most valuable resource in wireless communications. This is why 5G reaches into mmWave, why optical fibre dominates fixed broadband, and why LiFi and THz communications are actively researched. The EM spectrum is finite; engineering ingenuity determines how much of it we can use.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">Electromagnetic Spectrum Reference</div>
+  <div class="footer-note">// From ELF submarine beacons to gamma-ray astronomy — every band, every use</div>
+</footer>
+
+</body>
+</html>
